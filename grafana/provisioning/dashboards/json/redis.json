@@ -1,345 +1,499 @@
 {
-  "annotations": {
-    "list": []
+  "title": "YoungManRest Valkey",
+  "uid": "youngmanrest-valkey",
+  "tags": [
+    "aws",
+    "elasticache",
+    "valkey"
+  ],
+  "timezone": "browser",
+  "schemaVersion": 41,
+  "version": 1,
+  "refresh": "5m",
+  "time": {
+    "from": "now-6h",
+    "to": "now"
   },
-  "editable": true,
   "panels": [
     {
+      "id": 1,
+      "title": "Engine CPU utilization",
+      "type": "stat",
       "datasource": {
-        "type": "prometheus",
-        "uid": "prometheus"
+        "type": "cloudwatch",
+        "uid": "cloudwatch"
       },
+      "gridPos": {
+        "h": 7,
+        "w": 8,
+        "x": 0,
+        "y": 0
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "region": "ap-northeast-2",
+          "namespace": "AWS/ElastiCache",
+          "metricName": "EngineCPUUtilization",
+          "dimensions": {
+            "CacheClusterId": "$cache_cluster"
+          },
+          "statistic": "Average",
+          "period": "300",
+          "matchExact": true,
+          "alias": "engine cpu",
+          "queryMode": "Metrics",
+          "metricQueryType": 0,
+          "metricEditorMode": 0
+        }
+      ],
       "fieldConfig": {
         "defaults": {
-          "mappings": [
-            {
-              "options": {
-                "0": {
-                  "color": "red",
-                  "text": "DOWN"
-                },
-                "1": {
-                  "color": "green",
-                  "text": "UP"
-                }
-              },
-              "type": "value"
-            }
-          ],
+          "unit": "percent",
+          "min": 0,
+          "max": 100,
           "thresholds": {
             "mode": "absolute",
             "steps": [
               {
-                "color": "red",
+                "color": "green",
                 "value": null
               },
               {
-                "color": "green",
-                "value": 1
+                "color": "orange",
+                "value": 70
+              },
+              {
+                "color": "red",
+                "value": 90
               }
             ]
           }
         },
         "overrides": []
       },
-      "gridPos": {
-        "h": 5,
-        "w": 6,
-        "x": 0,
-        "y": 0
-      },
-      "id": 1,
       "options": {
-        "colorMode": "background",
-        "graphMode": "none",
-        "justifyMode": "auto",
-        "textMode": "auto"
-      },
-      "targets": [
-        {
-          "expr": "max(up{job=\"redis\"})",
-          "legendFormat": "Redis"
-        }
-      ],
-      "title": "Exporter status",
-      "type": "stat"
+        "reduceOptions": {
+          "values": false,
+          "calcs": [
+            "lastNotNull"
+          ],
+          "fields": ""
+        },
+        "orientation": "auto",
+        "textMode": "auto",
+        "colorMode": "value",
+        "graphMode": "area",
+        "justifyMode": "auto"
+      }
     },
     {
-      "datasource": {
-        "type": "prometheus",
-        "uid": "prometheus"
-      },
-      "fieldConfig": {
-        "defaults": {
-          "unit": "bytes"
-        },
-        "overrides": []
-      },
-      "gridPos": {
-        "h": 5,
-        "w": 6,
-        "x": 6,
-        "y": 0
-      },
       "id": 2,
-      "targets": [
-        {
-          "expr": "redis_memory_used_bytes{job=\"redis\"}",
-          "legendFormat": "used"
-        }
-      ],
-      "title": "Memory used",
-      "type": "stat"
-    },
-    {
+      "title": "Database memory usage",
+      "type": "stat",
       "datasource": {
-        "type": "prometheus",
-        "uid": "prometheus"
-      },
-      "fieldConfig": {
-        "defaults": {
-          "unit": "short"
-        },
-        "overrides": []
+        "type": "cloudwatch",
+        "uid": "cloudwatch"
       },
       "gridPos": {
-        "h": 5,
-        "w": 6,
-        "x": 12,
+        "h": 7,
+        "w": 8,
+        "x": 8,
         "y": 0
       },
-      "id": 3,
       "targets": [
         {
-          "expr": "redis_connected_clients{job=\"redis\"}",
-          "legendFormat": "clients"
+          "refId": "A",
+          "region": "ap-northeast-2",
+          "namespace": "AWS/ElastiCache",
+          "metricName": "DatabaseMemoryUsagePercentage",
+          "dimensions": {
+            "CacheClusterId": "$cache_cluster"
+          },
+          "statistic": "Average",
+          "period": "300",
+          "matchExact": true,
+          "alias": "memory",
+          "queryMode": "Metrics",
+          "metricQueryType": 0,
+          "metricEditorMode": 0
         }
       ],
-      "title": "Connected clients",
-      "type": "stat"
-    },
-    {
-      "datasource": {
-        "type": "prometheus",
-        "uid": "prometheus"
-      },
       "fieldConfig": {
         "defaults": {
-          "unit": "short"
-        },
-        "overrides": []
-      },
-      "gridPos": {
-        "h": 5,
-        "w": 6,
-        "x": 18,
-        "y": 0
-      },
-      "id": 4,
-      "targets": [
-        {
-          "expr": "sum(redis_db_keys{job=\"redis\"})",
-          "legendFormat": "keys"
-        }
-      ],
-      "title": "Total keys",
-      "type": "stat"
-    },
-    {
-      "datasource": {
-        "type": "prometheus",
-        "uid": "prometheus"
-      },
-      "fieldConfig": {
-        "defaults": {
-          "unit": "ops"
-        },
-        "overrides": []
-      },
-      "gridPos": {
-        "h": 8,
-        "w": 12,
-        "x": 0,
-        "y": 5
-      },
-      "id": 5,
-      "targets": [
-        {
-          "expr": "rate(redis_commands_processed_total{job=\"redis\"}[5m])",
-          "legendFormat": "commands"
-        }
-      ],
-      "title": "Commands / second",
-      "type": "timeseries"
-    },
-    {
-      "datasource": {
-        "type": "prometheus",
-        "uid": "prometheus"
-      },
-      "fieldConfig": {
-        "defaults": {
-          "max": 1,
+          "unit": "percent",
           "min": 0,
-          "unit": "percentunit"
+          "max": 100
         },
         "overrides": []
+      },
+      "options": {
+        "reduceOptions": {
+          "values": false,
+          "calcs": [
+            "lastNotNull"
+          ],
+          "fields": ""
+        },
+        "orientation": "auto",
+        "textMode": "auto",
+        "colorMode": "value",
+        "graphMode": "area",
+        "justifyMode": "auto"
+      }
+    },
+    {
+      "id": 3,
+      "title": "Connected clients",
+      "type": "stat",
+      "datasource": {
+        "type": "cloudwatch",
+        "uid": "cloudwatch"
+      },
+      "gridPos": {
+        "h": 7,
+        "w": 8,
+        "x": 16,
+        "y": 0
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "region": "ap-northeast-2",
+          "namespace": "AWS/ElastiCache",
+          "metricName": "CurrConnections",
+          "dimensions": {
+            "CacheClusterId": "$cache_cluster"
+          },
+          "statistic": "Average",
+          "period": "300",
+          "matchExact": true,
+          "alias": "connections",
+          "queryMode": "Metrics",
+          "metricQueryType": 0,
+          "metricEditorMode": 0
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "short",
+          "min": 0
+        },
+        "overrides": []
+      },
+      "options": {
+        "reduceOptions": {
+          "values": false,
+          "calcs": [
+            "lastNotNull"
+          ],
+          "fields": ""
+        },
+        "orientation": "auto",
+        "textMode": "auto",
+        "colorMode": "value",
+        "graphMode": "area",
+        "justifyMode": "auto"
+      }
+    },
+    {
+      "id": 4,
+      "title": "CPU and cache memory",
+      "type": "timeseries",
+      "datasource": {
+        "type": "cloudwatch",
+        "uid": "cloudwatch"
+      },
+      "gridPos": {
+        "h": 8,
+        "w": 12,
+        "x": 0,
+        "y": 7
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "region": "ap-northeast-2",
+          "namespace": "AWS/ElastiCache",
+          "metricName": "EngineCPUUtilization",
+          "dimensions": {
+            "CacheClusterId": "$cache_cluster"
+          },
+          "statistic": "Average",
+          "period": "300",
+          "matchExact": true,
+          "alias": "engine CPU",
+          "queryMode": "Metrics",
+          "metricQueryType": 0,
+          "metricEditorMode": 0
+        },
+        {
+          "refId": "B",
+          "region": "ap-northeast-2",
+          "namespace": "AWS/ElastiCache",
+          "metricName": "BytesUsedForCache",
+          "dimensions": {
+            "CacheClusterId": "$cache_cluster"
+          },
+          "statistic": "Average",
+          "period": "300",
+          "matchExact": true,
+          "alias": "cache bytes",
+          "queryMode": "Metrics",
+          "metricQueryType": 0,
+          "metricEditorMode": 0
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "short",
+          "min": 0
+        },
+        "overrides": [
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "engine CPU"
+            },
+            "properties": [
+              {
+                "id": "unit",
+                "value": "percent"
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "cache bytes"
+            },
+            "properties": [
+              {
+                "id": "unit",
+                "value": "bytes"
+              }
+            ]
+          }
+        ]
+      },
+      "options": {
+        "legend": {
+          "displayMode": "list",
+          "placement": "bottom",
+          "showLegend": true
+        },
+        "tooltip": {
+          "mode": "multi",
+          "sort": "none"
+        }
+      }
+    },
+    {
+      "id": 5,
+      "title": "Cache hit rate and evictions",
+      "type": "timeseries",
+      "datasource": {
+        "type": "cloudwatch",
+        "uid": "cloudwatch"
       },
       "gridPos": {
         "h": 8,
         "w": 12,
         "x": 12,
-        "y": 5
+        "y": 7
       },
+      "targets": [
+        {
+          "refId": "A",
+          "region": "ap-northeast-2",
+          "namespace": "AWS/ElastiCache",
+          "metricName": "CacheHitRate",
+          "dimensions": {
+            "CacheClusterId": "$cache_cluster"
+          },
+          "statistic": "Average",
+          "period": "300",
+          "matchExact": true,
+          "alias": "hit rate",
+          "queryMode": "Metrics",
+          "metricQueryType": 0,
+          "metricEditorMode": 0
+        },
+        {
+          "refId": "B",
+          "region": "ap-northeast-2",
+          "namespace": "AWS/ElastiCache",
+          "metricName": "Evictions",
+          "dimensions": {
+            "CacheClusterId": "$cache_cluster"
+          },
+          "statistic": "Sum",
+          "period": "300",
+          "matchExact": true,
+          "alias": "evictions",
+          "queryMode": "Metrics",
+          "metricQueryType": 0,
+          "metricEditorMode": 0
+        },
+        {
+          "refId": "C",
+          "region": "ap-northeast-2",
+          "namespace": "AWS/ElastiCache",
+          "metricName": "RejectedConnections",
+          "dimensions": {
+            "CacheClusterId": "$cache_cluster"
+          },
+          "statistic": "Sum",
+          "period": "300",
+          "matchExact": true,
+          "alias": "rejected connections",
+          "queryMode": "Metrics",
+          "metricQueryType": 0,
+          "metricEditorMode": 0
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "short",
+          "min": 0
+        },
+        "overrides": [
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "hit rate"
+            },
+            "properties": [
+              {
+                "id": "unit",
+                "value": "percent"
+              }
+            ]
+          }
+        ]
+      },
+      "options": {
+        "legend": {
+          "displayMode": "list",
+          "placement": "bottom",
+          "showLegend": true
+        },
+        "tooltip": {
+          "mode": "multi",
+          "sort": "none"
+        }
+      }
+    },
+    {
       "id": 6,
-      "targets": [
-        {
-          "expr": "rate(redis_keyspace_hits_total{job=\"redis\"}[5m]) / clamp_min(rate(redis_keyspace_hits_total{job=\"redis\"}[5m]) + rate(redis_keyspace_misses_total{job=\"redis\"}[5m]), 0.001)",
-          "legendFormat": "hit ratio"
-        }
-      ],
-      "title": "Keyspace hit ratio",
-      "type": "timeseries"
-    },
-    {
-      "datasource": {
-        "type": "prometheus",
-        "uid": "prometheus"
-      },
-      "fieldConfig": {
-        "defaults": {
-          "unit": "bytes"
-        },
-        "overrides": []
-      },
-      "gridPos": {
-        "h": 8,
-        "w": 12,
-        "x": 0,
-        "y": 13
-      },
-      "id": 7,
-      "targets": [
-        {
-          "expr": "redis_memory_used_bytes{job=\"redis\"}",
-          "legendFormat": "used"
-        },
-        {
-          "expr": "redis_memory_max_bytes{job=\"redis\"}",
-          "legendFormat": "max"
-        }
-      ],
-      "title": "Memory",
-      "type": "timeseries"
-    },
-    {
-      "datasource": {
-        "type": "prometheus",
-        "uid": "prometheus"
-      },
-      "fieldConfig": {
-        "defaults": {
-          "unit": "ops"
-        },
-        "overrides": []
-      },
-      "gridPos": {
-        "h": 8,
-        "w": 12,
-        "x": 12,
-        "y": 13
-      },
-      "id": 8,
-      "targets": [
-        {
-          "expr": "rate(redis_expired_keys_total{job=\"redis\"}[5m])",
-          "legendFormat": "expired"
-        },
-        {
-          "expr": "rate(redis_evicted_keys_total{job=\"redis\"}[5m])",
-          "legendFormat": "evicted"
-        }
-      ],
-      "title": "Expired and evicted keys / second",
-      "type": "timeseries"
-    },
-    {
-      "datasource": {
-        "type": "prometheus",
-        "uid": "prometheus"
-      },
-      "fieldConfig": {
-        "defaults": {
-          "unit": "Bps"
-        },
-        "overrides": []
-      },
-      "gridPos": {
-        "h": 8,
-        "w": 12,
-        "x": 0,
-        "y": 21
-      },
-      "id": 9,
-      "targets": [
-        {
-          "expr": "rate(redis_net_input_bytes_total{job=\"redis\"}[5m])",
-          "legendFormat": "input"
-        },
-        {
-          "expr": "rate(redis_net_output_bytes_total{job=\"redis\"}[5m])",
-          "legendFormat": "output"
-        }
-      ],
       "title": "Network throughput",
-      "type": "timeseries"
-    },
-    {
+      "type": "timeseries",
       "datasource": {
-        "type": "prometheus",
-        "uid": "prometheus"
-      },
-      "fieldConfig": {
-        "defaults": {
-          "unit": "short"
-        },
-        "overrides": []
+        "type": "cloudwatch",
+        "uid": "cloudwatch"
       },
       "gridPos": {
         "h": 8,
         "w": 12,
-        "x": 12,
-        "y": 21
+        "x": 0,
+        "y": 15
       },
-      "id": 10,
       "targets": [
         {
-          "expr": "redis_blocked_clients{job=\"redis\"}",
-          "legendFormat": "blocked"
+          "refId": "A",
+          "region": "ap-northeast-2",
+          "namespace": "AWS/ElastiCache",
+          "metricName": "NetworkBytesIn",
+          "dimensions": {
+            "CacheClusterId": "$cache_cluster"
+          },
+          "statistic": "Average",
+          "period": "300",
+          "matchExact": true,
+          "alias": "in",
+          "queryMode": "Metrics",
+          "metricQueryType": 0,
+          "metricEditorMode": 0
         },
         {
-          "expr": "redis_rejected_connections_total{job=\"redis\"}",
-          "legendFormat": "rejected total"
+          "refId": "B",
+          "region": "ap-northeast-2",
+          "namespace": "AWS/ElastiCache",
+          "metricName": "NetworkBytesOut",
+          "dimensions": {
+            "CacheClusterId": "$cache_cluster"
+          },
+          "statistic": "Average",
+          "period": "300",
+          "matchExact": true,
+          "alias": "out",
+          "queryMode": "Metrics",
+          "metricQueryType": 0,
+          "metricEditorMode": 0
+        },
+        {
+          "refId": "C",
+          "region": "ap-northeast-2",
+          "namespace": "AWS/ElastiCache",
+          "metricName": "BlockedConnections",
+          "dimensions": {
+            "CacheClusterId": "$cache_cluster"
+          },
+          "statistic": "Average",
+          "period": "300",
+          "matchExact": true,
+          "alias": "blocked connections",
+          "queryMode": "Metrics",
+          "metricQueryType": 0,
+          "metricEditorMode": 0
         }
       ],
-      "title": "Blocked clients and rejected connections",
-      "type": "timeseries"
+      "fieldConfig": {
+        "defaults": {
+          "unit": "Bps",
+          "min": 0
+        },
+        "overrides": [
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "blocked connections"
+            },
+            "properties": [
+              {
+                "id": "unit",
+                "value": "short"
+              }
+            ]
+          }
+        ]
+      },
+      "options": {
+        "legend": {
+          "displayMode": "list",
+          "placement": "bottom",
+          "showLegend": true
+        },
+        "tooltip": {
+          "mode": "multi",
+          "sort": "none"
+        }
+      }
     }
   ],
-  "refresh": "15s",
-  "schemaVersion": 41,
-  "tags": [
-    "redis",
-    "cache"
-  ],
   "templating": {
-    "list": []
-  },
-  "time": {
-    "from": "now-1h",
-    "to": "now"
-  },
-  "title": "YoungManRest Redis",
-  "uid": "youngman-rest-redis",
-  "version": 1
+    "list": [
+      {
+        "name": "cache_cluster",
+        "label": "CacheClusterId",
+        "type": "textbox",
+        "query": "example-cache-cluster",
+        "current": {
+          "text": "example-cache-cluster",
+          "value": "example-cache-cluster"
+        },
+        "skipUrlSync": true
+      }
+    ]
+  }
 }

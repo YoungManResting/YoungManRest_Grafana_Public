@@ -1,291 +1,456 @@
 {
-  "annotations": {
-    "list": []
+  "title": "YoungManRest PostgreSQL",
+  "uid": "youngmanrest-postgresql",
+  "tags": [
+    "aws",
+    "rds",
+    "postgresql"
+  ],
+  "timezone": "browser",
+  "schemaVersion": 41,
+  "version": 1,
+  "refresh": "5m",
+  "time": {
+    "from": "now-6h",
+    "to": "now"
   },
-  "editable": true,
   "panels": [
     {
+      "id": 1,
+      "title": "Database connections",
+      "type": "stat",
       "datasource": {
-        "type": "prometheus",
-        "uid": "prometheus"
+        "type": "cloudwatch",
+        "uid": "cloudwatch"
       },
+      "gridPos": {
+        "h": 7,
+        "w": 8,
+        "x": 0,
+        "y": 0
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "region": "ap-northeast-2",
+          "namespace": "AWS/RDS",
+          "metricName": "DatabaseConnections",
+          "dimensions": {
+            "DBInstanceIdentifier": "$db_instance"
+          },
+          "statistic": "Average",
+          "period": "300",
+          "matchExact": true,
+          "alias": "connections",
+          "queryMode": "Metrics",
+          "metricQueryType": 0,
+          "metricEditorMode": 0
+        }
+      ],
       "fieldConfig": {
         "defaults": {
-          "mappings": [
-            {
-              "options": {
-                "0": {
-                  "color": "red",
-                  "text": "DOWN"
-                },
-                "1": {
-                  "color": "green",
-                  "text": "UP"
-                }
-              },
-              "type": "value"
-            }
+          "unit": "short",
+          "min": 0
+        },
+        "overrides": []
+      },
+      "options": {
+        "reduceOptions": {
+          "values": false,
+          "calcs": [
+            "lastNotNull"
           ],
+          "fields": ""
+        },
+        "orientation": "auto",
+        "textMode": "auto",
+        "colorMode": "value",
+        "graphMode": "area",
+        "justifyMode": "auto"
+      }
+    },
+    {
+      "id": 2,
+      "title": "CPU utilization",
+      "type": "stat",
+      "datasource": {
+        "type": "cloudwatch",
+        "uid": "cloudwatch"
+      },
+      "gridPos": {
+        "h": 7,
+        "w": 8,
+        "x": 8,
+        "y": 0
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "region": "ap-northeast-2",
+          "namespace": "AWS/RDS",
+          "metricName": "CPUUtilization",
+          "dimensions": {
+            "DBInstanceIdentifier": "$db_instance"
+          },
+          "statistic": "Average",
+          "period": "300",
+          "matchExact": true,
+          "alias": "cpu",
+          "queryMode": "Metrics",
+          "metricQueryType": 0,
+          "metricEditorMode": 0
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "percent",
+          "min": 0,
+          "max": 100,
           "thresholds": {
             "mode": "absolute",
             "steps": [
               {
-                "color": "red",
+                "color": "green",
                 "value": null
               },
               {
-                "color": "green",
-                "value": 1
+                "color": "orange",
+                "value": 70
+              },
+              {
+                "color": "red",
+                "value": 90
               }
             ]
           }
         },
         "overrides": []
       },
-      "gridPos": {
-        "h": 5,
-        "w": 6,
-        "x": 0,
-        "y": 0
-      },
-      "id": 1,
       "options": {
-        "colorMode": "background",
-        "graphMode": "none",
-        "justifyMode": "auto",
-        "textMode": "auto"
-      },
-      "targets": [
-        {
-          "expr": "max(up{job=\"postgres\"})",
-          "legendFormat": "PostgreSQL"
-        }
-      ],
-      "title": "Exporter status",
-      "type": "stat"
+        "reduceOptions": {
+          "values": false,
+          "calcs": [
+            "lastNotNull"
+          ],
+          "fields": ""
+        },
+        "orientation": "auto",
+        "textMode": "auto",
+        "colorMode": "value",
+        "graphMode": "area",
+        "justifyMode": "auto"
+      }
     },
     {
-      "datasource": {
-        "type": "prometheus",
-        "uid": "prometheus"
-      },
-      "fieldConfig": {
-        "defaults": {
-          "unit": "short"
-        },
-        "overrides": []
-      },
-      "gridPos": {
-        "h": 5,
-        "w": 6,
-        "x": 6,
-        "y": 0
-      },
-      "id": 2,
-      "targets": [
-        {
-          "expr": "sum(pg_stat_activity_count{job=\"postgres\"})",
-          "legendFormat": "connections"
-        }
-      ],
-      "title": "Open connections",
-      "type": "stat"
-    },
-    {
-      "datasource": {
-        "type": "prometheus",
-        "uid": "prometheus"
-      },
-      "fieldConfig": {
-        "defaults": {
-          "unit": "bytes"
-        },
-        "overrides": []
-      },
-      "gridPos": {
-        "h": 5,
-        "w": 6,
-        "x": 12,
-        "y": 0
-      },
       "id": 3,
-      "targets": [
-        {
-          "expr": "sum(pg_database_size_bytes{job=\"postgres\"})",
-          "legendFormat": "total"
-        }
-      ],
-      "title": "Database size",
-      "type": "stat"
-    },
-    {
+      "title": "Free storage",
+      "type": "stat",
       "datasource": {
-        "type": "prometheus",
-        "uid": "prometheus"
-      },
-      "fieldConfig": {
-        "defaults": {
-          "unit": "short"
-        },
-        "overrides": []
+        "type": "cloudwatch",
+        "uid": "cloudwatch"
       },
       "gridPos": {
-        "h": 5,
-        "w": 6,
-        "x": 18,
+        "h": 7,
+        "w": 8,
+        "x": 16,
         "y": 0
       },
+      "targets": [
+        {
+          "refId": "A",
+          "region": "ap-northeast-2",
+          "namespace": "AWS/RDS",
+          "metricName": "FreeStorageSpace",
+          "dimensions": {
+            "DBInstanceIdentifier": "$db_instance"
+          },
+          "statistic": "Average",
+          "period": "300",
+          "matchExact": true,
+          "alias": "free storage",
+          "queryMode": "Metrics",
+          "metricQueryType": 0,
+          "metricEditorMode": 0
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "bytes",
+          "min": 0
+        },
+        "overrides": []
+      },
+      "options": {
+        "reduceOptions": {
+          "values": false,
+          "calcs": [
+            "lastNotNull"
+          ],
+          "fields": ""
+        },
+        "orientation": "auto",
+        "textMode": "auto",
+        "colorMode": "value",
+        "graphMode": "area",
+        "justifyMode": "auto"
+      }
+    },
+    {
       "id": 4,
-      "targets": [
-        {
-          "expr": "sum(increase(pg_stat_database_deadlocks{job=\"postgres\"}[1h]))",
-          "legendFormat": "deadlocks"
-        }
-      ],
-      "title": "Deadlocks (1h)",
-      "type": "stat"
-    },
-    {
+      "title": "CPU and freeable memory",
+      "type": "timeseries",
       "datasource": {
-        "type": "prometheus",
-        "uid": "prometheus"
-      },
-      "fieldConfig": {
-        "defaults": {
-          "unit": "short"
-        },
-        "overrides": []
+        "type": "cloudwatch",
+        "uid": "cloudwatch"
       },
       "gridPos": {
         "h": 8,
         "w": 12,
         "x": 0,
-        "y": 5
+        "y": 7
       },
+      "targets": [
+        {
+          "refId": "A",
+          "region": "ap-northeast-2",
+          "namespace": "AWS/RDS",
+          "metricName": "CPUUtilization",
+          "dimensions": {
+            "DBInstanceIdentifier": "$db_instance"
+          },
+          "statistic": "Average",
+          "period": "300",
+          "matchExact": true,
+          "alias": "CPU",
+          "queryMode": "Metrics",
+          "metricQueryType": 0,
+          "metricEditorMode": 0
+        },
+        {
+          "refId": "B",
+          "region": "ap-northeast-2",
+          "namespace": "AWS/RDS",
+          "metricName": "FreeableMemory",
+          "dimensions": {
+            "DBInstanceIdentifier": "$db_instance"
+          },
+          "statistic": "Average",
+          "period": "300",
+          "matchExact": true,
+          "alias": "freeable memory",
+          "queryMode": "Metrics",
+          "metricQueryType": 0,
+          "metricEditorMode": 0
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "short",
+          "min": 0
+        },
+        "overrides": [
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "CPU"
+            },
+            "properties": [
+              {
+                "id": "unit",
+                "value": "percent"
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "freeable memory"
+            },
+            "properties": [
+              {
+                "id": "unit",
+                "value": "bytes"
+              }
+            ]
+          }
+        ]
+      },
+      "options": {
+        "legend": {
+          "displayMode": "list",
+          "placement": "bottom",
+          "showLegend": true
+        },
+        "tooltip": {
+          "mode": "multi",
+          "sort": "none"
+        }
+      }
+    },
+    {
       "id": 5,
-      "targets": [
-        {
-          "expr": "sum by (datname) (pg_stat_activity_count{job=\"postgres\"})",
-          "legendFormat": "{{datname}}"
-        }
-      ],
-      "title": "Connections by database",
-      "type": "timeseries"
-    },
-    {
+      "title": "Read and write IOPS",
+      "type": "timeseries",
       "datasource": {
-        "type": "prometheus",
-        "uid": "prometheus"
-      },
-      "fieldConfig": {
-        "defaults": {
-          "unit": "ops"
-        },
-        "overrides": []
+        "type": "cloudwatch",
+        "uid": "cloudwatch"
       },
       "gridPos": {
         "h": 8,
         "w": 12,
         "x": 12,
-        "y": 5
+        "y": 7
       },
-      "id": 6,
       "targets": [
         {
-          "expr": "sum(rate(pg_stat_database_xact_commit{job=\"postgres\"}[5m]))",
-          "legendFormat": "commits"
+          "refId": "A",
+          "region": "ap-northeast-2",
+          "namespace": "AWS/RDS",
+          "metricName": "ReadIOPS",
+          "dimensions": {
+            "DBInstanceIdentifier": "$db_instance"
+          },
+          "statistic": "Average",
+          "period": "300",
+          "matchExact": true,
+          "alias": "read",
+          "queryMode": "Metrics",
+          "metricQueryType": 0,
+          "metricEditorMode": 0
         },
         {
-          "expr": "sum(rate(pg_stat_database_xact_rollback{job=\"postgres\"}[5m]))",
-          "legendFormat": "rollbacks"
+          "refId": "B",
+          "region": "ap-northeast-2",
+          "namespace": "AWS/RDS",
+          "metricName": "WriteIOPS",
+          "dimensions": {
+            "DBInstanceIdentifier": "$db_instance"
+          },
+          "statistic": "Average",
+          "period": "300",
+          "matchExact": true,
+          "alias": "write",
+          "queryMode": "Metrics",
+          "metricQueryType": 0,
+          "metricEditorMode": 0
+        },
+        {
+          "refId": "C",
+          "region": "ap-northeast-2",
+          "namespace": "AWS/RDS",
+          "metricName": "DiskQueueDepth",
+          "dimensions": {
+            "DBInstanceIdentifier": "$db_instance"
+          },
+          "statistic": "Average",
+          "period": "300",
+          "matchExact": true,
+          "alias": "disk queue",
+          "queryMode": "Metrics",
+          "metricQueryType": 0,
+          "metricEditorMode": 0
         }
       ],
-      "title": "Transactions / second",
-      "type": "timeseries"
-    },
-    {
-      "datasource": {
-        "type": "prometheus",
-        "uid": "prometheus"
-      },
       "fieldConfig": {
         "defaults": {
-          "max": 1,
-          "min": 0,
-          "unit": "percentunit"
+          "unit": "ops",
+          "min": 0
         },
         "overrides": []
+      },
+      "options": {
+        "legend": {
+          "displayMode": "list",
+          "placement": "bottom",
+          "showLegend": true
+        },
+        "tooltip": {
+          "mode": "multi",
+          "sort": "none"
+        }
+      }
+    },
+    {
+      "id": 6,
+      "title": "Network throughput",
+      "type": "timeseries",
+      "datasource": {
+        "type": "cloudwatch",
+        "uid": "cloudwatch"
       },
       "gridPos": {
         "h": 8,
         "w": 12,
         "x": 0,
-        "y": 13
+        "y": 15
       },
-      "id": 7,
       "targets": [
         {
-          "expr": "sum(rate(pg_stat_database_blks_hit{job=\"postgres\"}[5m])) / clamp_min(sum(rate(pg_stat_database_blks_hit{job=\"postgres\"}[5m])) + sum(rate(pg_stat_database_blks_read{job=\"postgres\"}[5m])), 0.001)",
-          "legendFormat": "cache hit"
+          "refId": "A",
+          "region": "ap-northeast-2",
+          "namespace": "AWS/RDS",
+          "metricName": "NetworkReceiveThroughput",
+          "dimensions": {
+            "DBInstanceIdentifier": "$db_instance"
+          },
+          "statistic": "Average",
+          "period": "300",
+          "matchExact": true,
+          "alias": "received",
+          "queryMode": "Metrics",
+          "metricQueryType": 0,
+          "metricEditorMode": 0
+        },
+        {
+          "refId": "B",
+          "region": "ap-northeast-2",
+          "namespace": "AWS/RDS",
+          "metricName": "NetworkTransmitThroughput",
+          "dimensions": {
+            "DBInstanceIdentifier": "$db_instance"
+          },
+          "statistic": "Average",
+          "period": "300",
+          "matchExact": true,
+          "alias": "transmitted",
+          "queryMode": "Metrics",
+          "metricQueryType": 0,
+          "metricEditorMode": 0
         }
       ],
-      "title": "Buffer cache hit ratio",
-      "type": "timeseries"
-    },
-    {
-      "datasource": {
-        "type": "prometheus",
-        "uid": "prometheus"
-      },
       "fieldConfig": {
         "defaults": {
-          "unit": "ops"
+          "unit": "Bps",
+          "min": 0
         },
         "overrides": []
       },
-      "gridPos": {
-        "h": 8,
-        "w": 12,
-        "x": 12,
-        "y": 13
-      },
-      "id": 8,
-      "targets": [
-        {
-          "expr": "sum(rate(pg_stat_database_tup_fetched{job=\"postgres\"}[5m]))",
-          "legendFormat": "rows fetched/s"
+      "options": {
+        "legend": {
+          "displayMode": "list",
+          "placement": "bottom",
+          "showLegend": true
         },
-        {
-          "expr": "sum(rate(pg_stat_database_tup_inserted{job=\"postgres\"}[5m]))",
-          "legendFormat": "rows inserted/s"
-        },
-        {
-          "expr": "sum(rate(pg_stat_database_tup_updated{job=\"postgres\"}[5m]))",
-          "legendFormat": "rows updated/s"
-        },
-        {
-          "expr": "sum(rate(pg_stat_database_tup_deleted{job=\"postgres\"}[5m]))",
-          "legendFormat": "rows deleted/s"
+        "tooltip": {
+          "mode": "multi",
+          "sort": "none"
         }
-      ],
-      "title": "Row activity",
-      "type": "timeseries"
+      }
     }
   ],
-  "refresh": "15s",
-  "schemaVersion": 41,
-  "tags": [
-    "postgresql",
-    "database"
-  ],
   "templating": {
-    "list": []
-  },
-  "time": {
-    "from": "now-1h",
-    "to": "now"
-  },
-  "title": "YoungManRest PostgreSQL",
-  "uid": "youngman-rest-postgresql",
-  "version": 1
+    "list": [
+      {
+        "name": "db_instance",
+        "label": "DBInstanceIdentifier",
+        "type": "textbox",
+        "query": "example-db-instance",
+        "current": {
+          "text": "example-db-instance",
+          "value": "example-db-instance"
+        },
+        "skipUrlSync": true
+      }
+    ]
+  }
 }
