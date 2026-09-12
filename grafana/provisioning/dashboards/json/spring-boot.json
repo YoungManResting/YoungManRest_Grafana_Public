@@ -195,7 +195,7 @@
     "from": "now-30m",
     "to": "now"
   },
-  "title": "YoungManRest Spring Boot",
+  "title": "YoungManRest_BE",
   "uid": "youngman-rest-spring-boot",
   "version": 1
 }

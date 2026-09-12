@@ -1,10 +1,9 @@
 {
-  "title": "YoungManRest ECS Services",
-  "uid": "youngmanrest-ecs-services",
+  "title": "YoungManRest_WS",
+  "uid": "youngmanrest-ws",
   "tags": [
     "aws",
     "ecs",
-    "frontend",
     "websocket"
   ],
   "timezone": "browser",
@@ -38,46 +37,12 @@
           "metricName": "CPUUtilization",
           "dimensions": {
             "ClusterName": "$cluster",
-            "ServiceName": "$frontend_service"
-          },
-          "statistic": "Average",
-          "period": "300",
-          "matchExact": true,
-          "alias": "frontend",
-          "queryMode": "Metrics",
-          "metricQueryType": 0,
-          "metricEditorMode": 0
-        },
-        {
-          "refId": "B",
-          "region": "ap-northeast-2",
-          "namespace": "AWS/ECS",
-          "metricName": "CPUUtilization",
-          "dimensions": {
-            "ClusterName": "$cluster",
             "ServiceName": "$websocket_service"
           },
           "statistic": "Average",
           "period": "300",
           "matchExact": true,
           "alias": "websocket",
-          "queryMode": "Metrics",
-          "metricQueryType": 0,
-          "metricEditorMode": 0
-        },
-        {
-          "refId": "C",
-          "region": "ap-northeast-2",
-          "namespace": "AWS/ECS",
-          "metricName": "CPUUtilization",
-          "dimensions": {
-            "ClusterName": "$cluster",
-            "ServiceName": "$backend_service"
-          },
-          "statistic": "Average",
-          "period": "300",
-          "matchExact": true,
-          "alias": "backend",
           "queryMode": "Metrics",
           "metricQueryType": 0,
           "metricEditorMode": 0
@@ -125,46 +90,12 @@
           "metricName": "MemoryUtilization",
           "dimensions": {
             "ClusterName": "$cluster",
-            "ServiceName": "$frontend_service"
-          },
-          "statistic": "Average",
-          "period": "300",
-          "matchExact": true,
-          "alias": "frontend",
-          "queryMode": "Metrics",
-          "metricQueryType": 0,
-          "metricEditorMode": 0
-        },
-        {
-          "refId": "B",
-          "region": "ap-northeast-2",
-          "namespace": "AWS/ECS",
-          "metricName": "MemoryUtilization",
-          "dimensions": {
-            "ClusterName": "$cluster",
             "ServiceName": "$websocket_service"
           },
           "statistic": "Average",
           "period": "300",
           "matchExact": true,
           "alias": "websocket",
-          "queryMode": "Metrics",
-          "metricQueryType": 0,
-          "metricEditorMode": 0
-        },
-        {
-          "refId": "C",
-          "region": "ap-northeast-2",
-          "namespace": "AWS/ECS",
-          "metricName": "MemoryUtilization",
-          "dimensions": {
-            "ClusterName": "$cluster",
-            "ServiceName": "$backend_service"
-          },
-          "statistic": "Average",
-          "period": "300",
-          "matchExact": true,
-          "alias": "backend",
           "queryMode": "Metrics",
           "metricQueryType": 0,
           "metricEditorMode": 0
@@ -193,7 +124,7 @@
     {
       "id": 3,
       "title": "Live task count",
-      "type": "timeseries",
+      "type": "stat",
       "datasource": {
         "type": "cloudwatch",
         "uid": "cloudwatch"
@@ -212,23 +143,6 @@
           "metricName": "LiveTaskCount",
           "dimensions": {
             "ClusterName": "$cluster",
-            "ServiceName": "$frontend_service"
-          },
-          "statistic": "Average",
-          "period": "300",
-          "matchExact": true,
-          "alias": "frontend",
-          "queryMode": "Metrics",
-          "metricQueryType": 0,
-          "metricEditorMode": 0
-        },
-        {
-          "refId": "B",
-          "region": "ap-northeast-2",
-          "namespace": "AWS/ECS",
-          "metricName": "LiveTaskCount",
-          "dimensions": {
-            "ClusterName": "$cluster",
             "ServiceName": "$websocket_service"
           },
           "statistic": "Average",
@@ -238,42 +152,41 @@
           "queryMode": "Metrics",
           "metricQueryType": 0,
           "metricEditorMode": 0
-        },
-        {
-          "refId": "C",
-          "region": "ap-northeast-2",
-          "namespace": "AWS/ECS",
-          "metricName": "LiveTaskCount",
-          "dimensions": {
-            "ClusterName": "$cluster",
-            "ServiceName": "$backend_service"
-          },
-          "statistic": "Average",
-          "period": "300",
-          "matchExact": true,
-          "alias": "backend",
-          "queryMode": "Metrics",
-          "metricQueryType": 0,
-          "metricEditorMode": 0
         }
       ],
       "fieldConfig": {
         "defaults": {
           "unit": "short",
-          "min": 0
+          "min": 0,
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "red",
+                "value": null
+              },
+              {
+                "color": "green",
+                "value": 1
+              }
+            ]
+          }
         },
         "overrides": []
       },
       "options": {
-        "legend": {
-          "displayMode": "list",
-          "placement": "bottom",
-          "showLegend": true
+        "reduceOptions": {
+          "values": false,
+          "calcs": [
+            "lastNotNull"
+          ],
+          "fields": ""
         },
-        "tooltip": {
-          "mode": "multi",
-          "sort": "none"
-        }
+        "orientation": "auto",
+        "textMode": "auto",
+        "colorMode": "value",
+        "graphMode": "area",
+        "justifyMode": "auto"
       }
     }
   ],
@@ -291,17 +204,6 @@
         "skipUrlSync": true
       },
       {
-        "name": "frontend_service",
-        "label": "Frontend service",
-        "type": "textbox",
-        "query": "example-frontend-service",
-        "current": {
-          "text": "example-frontend-service",
-          "value": "example-frontend-service"
-        },
-        "skipUrlSync": true
-      },
-      {
         "name": "websocket_service",
         "label": "Websocket service",
         "type": "textbox",
@@ -309,17 +211,6 @@
         "current": {
           "text": "example-websocket-service",
           "value": "example-websocket-service"
-        },
-        "skipUrlSync": true
-      },
-      {
-        "name": "backend_service",
-        "label": "Backend service",
-        "type": "textbox",
-        "query": "example-backend-service",
-        "current": {
-          "text": "example-backend-service",
-          "value": "example-backend-service"
         },
         "skipUrlSync": true
       }
